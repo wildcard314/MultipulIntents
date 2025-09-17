@@ -1,6 +1,9 @@
 package com.example.multipulintents;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,6 +12,11 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
+
+
+    Button btn_j_red_goToBlue;
+    Intent blueActivity;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -20,5 +28,26 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        btn_j_red_goToBlue = findViewById(R.id.btn_v_red_goToBlue);
+        //give the intent the following Info:
+        // the class that you came from
+        // the class you want to open
+
+        blueActivity = new Intent(MainActivity.this, BlueActivity.class);
+
+        buttonClickListenterBlueTime();
     }
+
+    public void buttonClickListenterBlueTime()
+    {
+        btn_j_red_goToBlue.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(blueActivity);
+
+            }
+        });
+    }
+
 }
